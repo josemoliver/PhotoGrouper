@@ -1,0 +1,124 @@
+/* Not ".provider": Fluent copies that class onto popup containers, which would cover the app. */
+html, body, #root, #root > .provider { height: 100%; margin: 0; overflow: hidden; }
+
+.app { display: flex; flex-direction: column; height: 100%; background: var(--colorNeutralBackground3); }
+.spacer { flex: 1; }
+.hint, .card-detail, .summary { color: var(--colorNeutralForeground3); font-size: 12px; }
+
+.topbar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--colorNeutralBackground1); border-bottom: 1px solid var(--colorNeutralStroke2); }
+.folder-button strong { max-width: 240px; margin-right: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+.summary { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.topbar > button { flex: none; }
+
+.banner { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 8px 12px 0; padding: 10px 14px; background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-left: 4px solid var(--colorBrandStroke1); border-radius: 8px; }
+.banner.error { background: var(--colorPaletteRedBackground2); border-left-color: var(--colorPaletteRedBorderActive); }
+details.banner { display: block; max-height: 30%; overflow: auto; }
+
+.panes { display: grid; grid-template-columns: 320px 1fr; gap: 12px; flex: 1; min-height: 0; padding: 12px; }
+.sidebar, .content { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 10px; overflow: hidden; }
+
+.sidebar-head { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-bottom: 1px solid var(--colorNeutralStroke2); }
+.progress-line { display: flex; justify-content: space-between; font-size: 13px; }
+.sensitivity { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--colorNeutralForeground3); }
+.sensitivity > div { flex: 1; }
+.sensitivity input { width: 100%; }
+.cards { flex: 1; overflow: auto; padding: 0 8px; }
+.sidebar-foot { display: flex; gap: 8px; align-items: center; padding: 8px 12px; min-height: 32px; border-top: 1px solid var(--colorNeutralStroke2); }
+.set-aside { margin: 0; padding: 10px 6px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--colorNeutralForeground3); }
+.empty { padding: 12px; color: var(--colorNeutralForeground3); text-align: center; }
+
+.virtual { position: absolute; top: 0; left: 0; width: 100%; }
+
+.card { position: relative; height: 84px; margin: 4px 0; border: 1px solid transparent; border-radius: 8px; }
+.card:hover { background: var(--colorNeutralBackground1Hover); }
+.card.current { background: var(--colorBrandBackground2); border-color: var(--colorBrandStroke1); }
+.card.marked { border: 2px dashed var(--colorBrandStroke1); }
+.card.over { background: var(--colorBrandBackground2Hover); border-color: var(--colorBrandStroke1); }
+.card-open { display: flex; gap: 10px; align-items: center; width: 100%; height: 100%; padding: 6px 34px 6px 6px; background: none; border: 0; border-radius: 8px; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.cover { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 2px; flex: none; width: 70px; height: 70px; border-radius: 6px; overflow: hidden; }
+.cover.single { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+.cover img, .cover .placeholder { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.card-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.card-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-detail { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-badges { display: flex; gap: 4px; }
+.card .card-ready { position: absolute; top: 4px; right: 4px; }
+.card-ready[aria-pressed="true"], .ready-icon { color: var(--colorPaletteGreenForeground1); }
+
+.content { position: relative; }
+.group-head { display: flex; flex-direction: column; gap: 6px; padding: 12px 16px 10px; border-bottom: 1px solid var(--colorNeutralStroke2); }
+.group-title { display: flex; align-items: center; gap: 12px; }
+.group-title h2 { margin: 0; font-size: 22px; }
+.group-title .name { flex: 0 1 480px; }
+.group-title .name input { font-size: 22px; font-weight: 600; }
+.group-meta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--colorNeutralForeground2); }
+.folder-path { display: inline-flex; align-items: center; gap: 4px; color: var(--colorNeutralForeground3); }
+.sizes { display: inline-flex; gap: 2px; }
+.sizes button { min-width: 28px; }
+.group-head .hint { margin: 0; }
+
+.grid { flex: 1; overflow: auto; padding: 0 12px 72px; }
+.row { display: flex; gap: 8px; }
+.row.day { align-items: center; }
+.row h3 { margin: 0 4px; font-size: 13px; }
+
+.tile { position: relative; padding: 0; flex: none; background: var(--colorNeutralBackground3); color: inherit; border: 3px solid transparent; border-radius: 8px; overflow: hidden; cursor: pointer; transition: filter 0.1s; }
+.tile:hover { filter: brightness(1.12); }
+.tile img { width: 100%; height: 100%; object-fit: cover; }
+.tile.selected { border-color: var(--colorBrandStroke1); box-shadow: 0 0 0 1px var(--colorBrandStroke1); }
+.tile.excluded img { opacity: 0.3; }
+.copies { border: 1px solid var(--colorNeutralStroke2); border-radius: 6px; margin: 0 0 8px; }
+.copy { display: flex; align-items: center; gap: 8px; overflow-wrap: anywhere; }
+.copy img, .copy .placeholder { width: 64px; height: 64px; object-fit: cover; flex: none; border-radius: 4px; }
+.badge { position: absolute; left: 4px; bottom: 4px; padding: 1px 6px; font-size: 11px; background: rgb(0 0 0 / 70%); color: white; border-radius: 3px; }
+.play { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 26px; height: 26px; font-size: 11px; padding-left: 2px; box-sizing: border-box; background: rgb(0 0 0 / 65%); color: white; border-radius: 50%; }
+.placeholder { display: grid; place-items: center; width: 100%; height: 100%; font-size: 11px; color: var(--colorNeutralForeground3); }
+
+.selection-bar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); gap: 4px; width: max-content; max-width: calc(100% - 24px); flex-wrap: wrap; justify-content: center; padding: 6px 8px 6px 16px; background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke1); border-radius: 12px; box-shadow: var(--shadow16); }
+
+.drag { padding: 6px 12px; background: var(--colorBrandBackground); color: var(--colorNeutralForegroundOnBrand); border-radius: 16px; width: max-content; }
+.preview { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: rgb(0 0 0 / 92%); }
+.preview img, .preview video { max-width: 94%; max-height: 80%; object-fit: contain; }
+.preview video { width: 94%; }
+.preview-actions { display: flex; gap: 8px; }
+.preview p { margin: 0; color: white; }
+
+.welcome { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; height: 100%; padding: 24px; box-sizing: border-box; overflow: auto; text-align: center; background: var(--colorNeutralBackground3); }
+.welcome h1 { margin: 0; font-size: 30px; }
+.lead { margin: 0; color: var(--colorNeutralForeground3); }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 240px)); gap: 12px; margin: 12px 0; padding: 0; list-style: none; }
+.steps li { display: flex; flex-direction: column; gap: 6px; padding: 18px; background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 12px; font-size: 13px; }
+.step-icon { font-size: 30px; color: var(--colorBrandForeground1); }
+.working { display: flex; flex-direction: column; gap: 12px; width: 360px; padding: 24px; background: var(--colorNeutralBackground1); border-radius: 12px; box-shadow: var(--shadow8); }
+.working h2, .working p { margin: 0; }
+
+.menu { max-height: 60vh; overflow-y: auto; }
+.organize { overflow-wrap: anywhere; }
+.organize .naming { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.organize .destination { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+.organize small { color: var(--colorNeutralForeground3); }
+
+.danger:not(:disabled), .danger:not(:disabled):hover { background-color: var(--colorStatusDangerBackground3); color: var(--colorNeutralForegroundOnBrand); }
+
+@media (forced-colors: active) {
+  .card.current, .card.marked, .tile.selected { border-color: Highlight; }
+}
+
+.home-map { height: 360px; border-radius: 8px; border: 1px solid var(--colorNeutralStroke2); }
+.home-pin { background: var(--colorBrandBackground); border: 3px solid #fff; border-radius: 50%; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
+.home-fields { display: flex; gap: 12px; margin-top: 10px; }
+.home-note { color: var(--colorNeutralForeground3); font-size: 12px; }
+
+/* Preview and similar dialogs: never taller than the window. */
+.organize-surface { max-height: calc(100vh - 48px); }
+.organize-body { max-height: inherit; min-height: 0; }
+.organize-body > .fui-DialogContent, .organize { min-height: 0; overflow-y: auto; }
+.folder-list { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 12px; }
+.folder-list header { display: flex; justify-content: space-between; align-items: baseline; font-weight: 600; }
+.folder-list header small { color: var(--colorNeutralForeground3); font-weight: normal; }
+.folder-list ul { list-style: none; margin: 0; padding: 4px; max-height: 220px; overflow-y: auto; border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; background: var(--colorNeutralBackground2); }
+.folder-list ul:focus-visible { outline: 2px solid var(--colorStrokeFocus2); outline-offset: 2px; }
+.folder-list li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 8px; border-radius: 6px; }
+.folder-list li:nth-child(odd) { background: var(--colorNeutralBackground1); }
+.folder-list .folder-path { font-family: var(--fontFamilyMonospace, Consolas, monospace); font-size: 13px; overflow-wrap: anywhere; }
+.folder-list li small { flex: none; color: var(--colorNeutralForeground3); white-space: nowrap; }

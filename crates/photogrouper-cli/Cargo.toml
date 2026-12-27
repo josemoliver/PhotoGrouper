@@ -1,0 +1,13 @@
+[package]
+name = "photogrouper-cli"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+jiff = "1.1.1"
+photogrouper-core = { version = "0.1.0", path = "../photogrouper-core" }
+photogrouper-infra = { version = "0.1.0", path = "../photogrouper-infra" }

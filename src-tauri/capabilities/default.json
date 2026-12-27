@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "Events and app commands only. No file system or shell access.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

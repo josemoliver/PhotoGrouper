@@ -1,0 +1,6 @@
+# `rename` and `copy` silently replace existing files on Windows. They must never
+# touch photos (spec section 10.4).
+disallowed-methods = [
+    { path = "std::fs::rename", reason = "replaces existing files on Windows" },
+    { path = "std::fs::copy", reason = "replaces existing files" },
+]
